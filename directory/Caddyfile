@@ -29,7 +29,9 @@
 
 	# Old Portal bookmarks (/hub, /login, /admin, ...) land on the page
 	# instead of a blank "not found".
-	@missing not file
+	# "/" is a folder, so the plain file check would bounce it to itself
+	# forever; count a folder with an index.html as found.
+	@missing not file {path} {path}/index.html
 	redir @missing / 302
 
 	file_server
