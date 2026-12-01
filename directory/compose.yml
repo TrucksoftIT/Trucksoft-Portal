@@ -1,0 +1,34 @@
+# TruckSoft Apps directory. Serves portals.trucksoft.com.ng through the
+# Windows Caddy, which already sends that site to 127.0.0.1:8040.
+# Never use port 3000 (PayFlow).
+name: trucksoft-directory
+
+services:
+  directory:
+    image: ${DIRECTORY_IMAGE:-trucksoft-directory:local}
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:8040:8080"
+    read_only: true
+    tmpfs:
+      - /data:size=4m,mode=1777
+      - /config:size=4m,mode=1777
+      - /tmp:size=4m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    pids_limit: 50
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
