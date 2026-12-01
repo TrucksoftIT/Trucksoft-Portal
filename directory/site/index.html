@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TruckSoft Apps</title>
+<meta name="description" content="Every TruckSoft app in one place.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!--
+  HOW TO EDIT THIS PAGE
+  Each app is one <li> block. To add an app, copy a block in the right section,
+  then change the link, logo, name, description and sign-in line.
+  To retire an app, delete its block. To mark one "Coming soon", use the
+  <div class="tile soon"> form (no link). See directory/README.md.
+-->
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-glow: rgba(0, 176, 223, 0.08);
+  --card: #ffffff;
+  --card-hover: #f8fbfd;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --sub: #5b6675;
+  --accent: #0076b6;
+  --accent-text: #00669e;
+  --focus: #00b0df;
+  --chip: #ffffff;
+  --chip-border: #e2e8f0;
+  --mono-bg: #f1f5f9;
+  --mono-text: #475569;
+  --badge-bg: #f1f5f9;
+  --badge-text: #475569;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px -8px rgba(0, 118, 182, 0.18);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --bg-glow: rgba(0, 176, 223, 0.07);
+    --card: #1e293b;
+    --card-hover: #233149;
+    --border: #334155;
+    --text: #f8fafc;
+    --sub: #a5b1c2;
+    --accent: #38bdf8;
+    --accent-text: #7dd3fc;
+    --focus: #38bdf8;
+    --chip: #f8fafc;
+    --chip-border: #f8fafc;
+    --mono-bg: #0f172a;
+    --mono-text: #cbd5e1;
+    --badge-bg: #334155;
+    --badge-text: #e2e8f0;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 0 16px;
+  background: var(--bg);
+  background-image: radial-gradient(ellipse 80% 420px at 50% 0, var(--bg-glow), transparent);
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+
+.skip {
+  position: absolute; left: 16px; top: -48px;
+  background: var(--card); color: var(--text);
+  padding: 8px 12px; border-radius: 8px; border: 2px solid var(--focus);
+}
+.skip:focus { top: 12px; }
+
+header { padding: 32px 0 8px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img { width: 52px; height: 52px; flex: none; }
+h1 { margin: 0; font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+.lead { margin: 12px 0 0; color: var(--sub); max-width: 40em; }
+
+nav { margin: 20px 0 8px; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+nav a {
+  display: inline-block; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+}
+nav a:hover { border-color: var(--accent); color: var(--accent-text); }
+
+section { padding-top: 24px; scroll-margin-top: 12px; }
+h2 { margin: 0 0 4px; font-size: 1.25rem; letter-spacing: -0.01em; }
+h3 { margin: 20px 0 0; font-size: 1rem; color: var(--sub); font-weight: 600; }
+.section-note { margin: 0; color: var(--sub); font-size: 0.95rem; }
+
+.grid {
+  list-style: none; margin: 12px 0 0; padding: 0;
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+.grid > li { display: flex; }
+.tile {
+  position: relative;
+  flex: 1;
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 16px 40px 16px 16px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  color: inherit; text-decoration: none;
+  min-width: 0;
+}
+a.tile { transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease; }
+a.tile:hover { border-color: var(--accent); background: var(--card-hover); }
+a.tile:active { transform: scale(0.99); }
+a:focus-visible, .skip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+a.tile::after {
+  content: ""; position: absolute; right: 18px; top: 50%;
+  width: 8px; height: 8px; margin-top: -5px;
+  border-top: 2px solid var(--sub); border-right: 2px solid var(--sub);
+  transform: rotate(45deg);
+}
+a.tile:hover::after { border-color: var(--accent); }
+
+.chip {
+  flex: none; width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--chip); border: 1px solid var(--chip-border);
+}
+.chip img { width: 34px; height: 34px; display: block; }
+.chip.ink { background: #14202e; border-color: #14202e; }
+.chip.mono { background: var(--mono-bg); border-color: var(--border); color: var(--mono-text); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.02em; }
+
+.info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.name { font-weight: 650; font-size: 1.0625rem; line-height: 1.3; }
+.desc { color: var(--sub); font-size: 0.9375rem; line-height: 1.4; }
+.signin { margin-top: 6px; color: var(--accent-text); font-size: 0.8125rem; font-weight: 500; }
+
+.tile.soon { box-shadow: none; border-style: dashed; background: transparent; padding-right: 16px; }
+.tile.soon .chip { filter: grayscale(1); opacity: 0.5; }
+.tile.soon .name { color: var(--sub); }
+.badge {
+  align-self: flex-start; margin-top: 6px;
+  padding: 2px 8px; border-radius: 999px;
+  background: var(--badge-bg); color: var(--badge-text);
+  font-size: 0.75rem; font-weight: 600;
+}
+
+footer { margin: 40px 0 0; padding: 20px 0 40px; border-top: 1px solid var(--border); color: var(--sub); font-size: 0.9rem; }
+footer p { margin: 0; }
+
+@media (min-width: 720px) {
+  header { padding-top: 48px; }
+  h1 { font-size: 2.25rem; }
+  .brand img { width: 60px; height: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.tile { transition: none; }
+  a.tile:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#apps">Skip to the apps</a>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <img src="logos/trucksoft-mark.png" alt="TruckSoft logo" width="56" height="56">
+    <h1>TruckSoft Apps</h1>
+  </div>
+  <p class="lead">Every TruckSoft app in one place. Tap an app to open it, then sign in the way its card says.</p>
+  <nav aria-label="Jump to a section">
+    <ul>
+      <li><a href="#operations">Operations</a></li>
+      <li><a href="#maintenance">Maintenance</a></li>
+      <li><a href="#finance">Finance</a></li>
+      <li><a href="#people">Human resources</a></li>
+      <li><a href="#help">Help and ideas</a></li>
+      <li><a href="#other">Other tools</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="apps">
+
+<section id="operations" aria-labelledby="h-operations">
+  <h2 id="h-operations">Operations</h2>
+  <ul class="grid">
+    <li>
+      <a class="tile" href="https://erp.trucksoft.com.ng/" rel="noopener">
+        <span class="chip"><img src="logos/chariot-blue.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">Operations ERP</span>
+          <span class="desc">Trips, fuel, drivers, trucks and daily operations records</span>
+          <span class="signin">Sign in with your ERP account</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://driver.trucksoft.com.ng/" rel="noopener">
+        <span class="chip"><img src="logos/chariot-green.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">Driver App</span>
+          <span class="desc">Drivers record each trip step, fuel, loading and delivery</span>
+          <span class="signin">Sign in with your ERP account</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://forms.trucksoft.com.ng/" rel="noopener">
+        <span class="chip"><img src="logos/chariot-purple.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">Forms</span>
+          <span class="desc">Checklists, requests and reports</span>
+          <span class="signin">Has its own sign-in</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://trucksoft-projecthub-topaz.vercel.app/" rel="noopener">
+        <span class="chip"><img src="logos/chariot-red.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">ProjectHub</span>
+          <span class="desc">Projects, tasks and daily stand-up notes</span>
+          <span class="signin">Has its own sign-in</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://erp.trucksoft.com.ng/integrations" rel="noopener">
+        <span class="chip"><img src="logos/chariot-blue.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">Integrations</span>
+          <span class="desc">Connected systems and whether their information is up to date</span>
+          <span class="signin">Sign in with your ERP account</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://erp.trucksoft.com.ng/ai-insights" rel="noopener">
+        <span class="chip"><img src="logos/chariot-blue.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">AI Insights</span>
+          <span class="desc">Ask questions about fleet and trip data</span>
+          <span class="signin">Sign in with your ERP account</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <div class="tile soon">
+        <span class="chip"><img src="logos/chariot-yellow.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">Driver Learning</span>
+          <span class="desc">Driver training courses and progress</span>
+          <span class="badge">Coming soon</span>
+        </span>
+      </div>
+    </li>
+    <li>
+      <div class="tile soon">
+        <span class="chip"><img src="logos/chariot-black.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">AgentDesk</span>
+          <span class="desc">An assistant that answers operations questions and helps with tasks</span>
+          <span class="badge">Coming soon</span>
+        </span>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section id="maintenance" aria-labelledby="h-maintenance">
+  <h2 id="h-maintenance">Maintenance</h2>
+  <ul class="grid">
+    <li>
+      <a class="tile" href="https://axletiq.trucksoft.com.ng/" rel="noopener">
+        <span class="chip"><img src="logos/chariot-orange.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">AxleTIQ</span>
+          <span class="desc">Maintenance requests, work orders and fleet health</span>
+          <span class="signin">Has its own sign-in</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://erp.trucksoft.com.ng/maintenance" rel="noopener">
+        <span class="chip"><img src="logos/chariot-blue.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">ERP Maintenance</span>
+          <span class="desc">Maintenance jobs, tyres and tools</span>
+          <span class="signin">Sign in with your ERP account</span>
+        </span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section id="finance" aria-labelledby="h-finance">
+  <h2 id="h-finance">Finance</h2>
+  <ul class="grid">
+    <li>
+      <a class="tile" href="https://erp.trucksoft.com.ng/finance" rel="noopener">
+        <span class="chip"><img src="logos/chariot-blue.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">ERP Finance</span>
+          <span class="desc">Finance requests, invoices and cash flow</span>
+          <span class="signin">Sign in with your ERP account</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://payflow.trucksoft.com.ng/" rel="noopener">
+        <span class="chip"><img src="logos/chariot-green.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">PayFlow</span>
+          <span class="desc">Supplier payments and approvals</span>
+          <span class="signin">Has its own sign-in</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <div class="tile soon">
+        <span class="chip"><img src="logos/chariot-blue.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">Budget</span>
+          <span class="desc">Department budgets, kept in step with Zoho Books</span>
+          <span class="badge">Coming soon</span>
+        </span>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section id="people" aria-labelledby="h-people">
+  <h2 id="h-people">Human resources</h2>
+  <ul class="grid">
+    <li>
+      <a class="tile" href="https://recruitment.trucksoft.com.ng/" rel="noopener">
+        <span class="chip"><img src="logos/chariot-red.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">Recruitment</span>
+          <span class="desc">Candidate assessments and hiring</span>
+          <span class="signin">Has its own sign-in</span>
+        </span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section id="help" aria-labelledby="h-help">
+  <h2 id="h-help">Help and ideas</h2>
+  <ul class="grid">
+    <li>
+      <a class="tile" href="https://erp.trucksoft.com.ng/ideas" rel="noopener">
+        <span class="chip"><img src="logos/chariot-blue.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">Ideas</span>
+          <span class="desc">Suggest and vote on improvements</span>
+          <span class="signin">Sign in with your ERP account</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <div class="tile soon">
+        <span class="chip"><img src="logos/chariot-black.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">Support Tickets</span>
+          <span class="desc">Report computer, tracker and camera problems and follow the fix</span>
+          <span class="badge">Coming soon</span>
+        </span>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section id="other" aria-labelledby="h-other">
+  <h2 id="h-other">Other tools</h2>
+  <p class="section-note">Systems from other companies that TruckSoft uses.</p>
+
+  <h3 id="h-tracking">Vehicle tracking and cameras</h3>
+  <ul class="grid" aria-labelledby="h-tracking">
+    <li>
+      <a class="tile" href="https://telematics.trucksoft.com.ng/" rel="noopener">
+        <span class="chip ink"><img src="logos/chariot-white.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">Telematics</span>
+          <span class="desc">Live vehicle tracking, routes and trip history</span>
+          <span class="signin">Has its own sign-in</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://cms.trucksoft.com.ng/" rel="noopener">
+        <span class="chip ink"><img src="logos/chariot-white.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">CMSv6</span>
+          <span class="desc">Dashcam video, alarms and driver monitoring</span>
+          <span class="signin">Has its own sign-in</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://mdvr.trucksoft.com.ng/" rel="noopener">
+        <span class="chip ink"><img src="logos/chariot-white.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">MDVR Video</span>
+          <span class="desc">Live and recorded dashcam playback</span>
+          <span class="signin">Has its own sign-in</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <div class="tile soon">
+        <span class="chip ink"><img src="logos/chariot-white.png" alt="" width="34" height="34"></span>
+        <span class="info">
+          <span class="name">Telematics Inventory</span>
+          <span class="desc">Tracker devices and SIM cards</span>
+          <span class="badge">Coming soon</span>
+        </span>
+      </div>
+    </li>
+  </ul>
+
+  <h3 id="h-office">Mail, people and accounts</h3>
+  <ul class="grid" aria-labelledby="h-office">
+    <li>
+      <a class="tile" href="https://workplace.zoho.com/" rel="noopener">
+        <span class="chip mono" aria-hidden="true">ZW</span>
+        <span class="info">
+          <span class="name">Zoho Workplace</span>
+          <span class="desc">Company mail, calendar and documents</span>
+          <span class="signin">Sign in with your company Zoho account</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://trucksoftlimited.seamlesshrms.com/" rel="noopener">
+        <span class="chip mono" aria-hidden="true">SH</span>
+        <span class="info">
+          <span class="name">SeamlessHR</span>
+          <span class="desc">Leave, payslips and staff requests</span>
+          <span class="signin">Has its own sign-in</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://books.zoho.com/" rel="noopener">
+        <span class="chip mono" aria-hidden="true">ZB</span>
+        <span class="info">
+          <span class="name">Zoho Books</span>
+          <span class="desc">Invoices, bills and company accounts</span>
+          <span class="signin">Sign in with your company Zoho account</span>
+        </span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Can't find an app, or can't sign in? Ask the IT team.</p>
+</footer>
+
+</div>
+</body>
+</html>
